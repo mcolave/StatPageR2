@@ -1,0 +1,5 @@
+[
+    {"country_code": "USA", "gdp_value": 25000000000000},
+    {"country_code": "CHN", "gdp_value": 18000000000000},
+    {"country_code": "JPN", "gdp_value": 5000000000000}
+]

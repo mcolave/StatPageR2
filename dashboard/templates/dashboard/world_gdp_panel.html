@@ -1,0 +1,121 @@
+{% extends "dashboard/base.html" %}
+{% load static %}
+
+{% block title %}World GDP Map{% endblock %}
+{% block body_class %}world-gdp-page{% endblock %}
+
+{% block content %}
+<div class="panel-header">
+    <img class="icon" src="{% static 'icons/globe.svg' %}" alt="Globe Icon">
+    <h3>World GDP Map</h3>
+</div>
+
+{% if gdp_map_data %}
+    <!-- 🔘 Toggle UI -->
+    <div class="toggle-container" style="margin-bottom: 1em;">
+        <label for="colorToggle"><strong>Color Scale:</strong></label>
+        <select id="colorToggle">
+            <option value="heat">Heatmap (Red → Blue)</option>
+            <option value="cool">Coolmap (Blue → Red)</option>
+            <option value="log">Logarithmic Scale</option>
+        </select>
+    </div>
+
+    <!-- 🌍 Map container -->
+    <div id="worldMap" style="height: 500px;"></div>
+
+    <!-- 🐛 Debug output (optional) -->
+    <pre>{{ map_data|safe }}</pre>
+
+    <!-- 📊 Highcharts scripts -->
+    <script src="https://code.highcharts.com/maps/highmaps.js"></script>
+    <script src="https://code.highcharts.com/mapdata/custom/world.js"></script>
+
+    <script>
+        const mapData = {{ map_data|safe }};
+        const maxGDP = Math.max(...mapData.map(d => d[1]));
+
+        const colorScales = {
+            heat: [
+                [0.0, '#ff0000'],
+                [0.2, '#ff9900'],
+                [0.4, '#ffff66'],
+                [0.6, '#66ccff'],
+                [0.8, '#0066cc'],
+                [1.0, '#08306b']
+            ],
+            cool: [
+                [0.0, '#08306b'],
+                [0.2, '#0066cc'],
+                [0.4, '#66ccff'],
+                [0.6, '#ffff66'],
+                [0.8, '#ff9900'],
+                [1.0, '#ff0000']
+            ],
+            log: [
+                [0.0, '#f7fcf5'],
+                [0.2, '#ccebc5'],
+                [0.4, '#a1d99b'],
+                [0.6, '#74c476'],
+                [0.8, '#31a354'],
+                [1.0, '#006d2c']
+            ]
+        };
+
+        function renderMap(scaleType) {
+            const isLog = scaleType === 'log';
+
+            Highcharts.mapChart('worldMap', {
+                chart: {
+                    map: 'custom/world'
+                },
+                title: {
+                    text: 'World GDP'
+                },
+                legend: {
+                    layout: 'horizontal',
+                    align: 'center',
+                    verticalAlign: 'bottom',
+                    title: {
+                        text: isLog ? 'GDP (Log Scale)' : 'GDP (USD)',
+                        style: { fontWeight: 'bold' }
+                    }
+                },
+                colorAxis: {
+                    min: 1e9,
+                    max: maxGDP,
+                    type: isLog ? 'logarithmic' : 'linear',
+                    stops: colorScales[scaleType],
+                    labels: {
+                        format: '{value:,.0f}',
+                        style: { color: '#333' }
+                    }
+                },
+                series: [{
+                    data: mapData,
+                    name: 'GDP (USD)',
+                    joinBy: ['hc-key', 0],
+                    states: {
+                        hover: {
+                            color: '#a4edba'
+                        }
+                    },
+                    dataLabels: {
+                        enabled: false
+                    }
+                }]
+            });
+        }
+
+        // Initial render
+        renderMap('heat');
+
+        // Toggle listener
+        document.getElementById('colorToggle').addEventListener('change', function () {
+            renderMap(this.value);
+        });
+    </script>
+{% else %}
+    <img src="{% static 'images/world_gdp_fallback.png' %}" alt="World GDP Fallback">
+{% endif %}
+{% endblock %}

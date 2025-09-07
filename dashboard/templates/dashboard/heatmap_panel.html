@@ -1,0 +1,34 @@
+{% extends "dashboard/base.html" %}
+{% load static %}
+{% block title %}Heatmap{% endblock %}
+{% block body_class %}heatmap-page{% endblock %}
+{% block content %}
+<div class="panel-header">
+    <img class="icon" src="{% static 'icons/flame.svg' %}" alt="Flame Icon">
+    <h3>Heatmap</h3>
+</div>
+{% if heatmap_data %}
+    <canvas id="heatmapChart"></canvas>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script>
+        const heatVals = {{ values|safe }};
+        new Chart(document.getElementById('heatmapChart').getContext('2d'), {
+            type: 'bar',
+            data: {
+                labels: {{ labels|safe }},
+                datasets: [{
+                    label: 'Intensity',
+                    data: heatVals,
+                    backgroundColor: heatVals.map(v => {
+                        const r = Math.min(255, Math.floor((v / Math.max(...heatVals)) * 255));
+                        const g = 255 - r;
+                        return `rgb(${r},${g},100)`;
+                    })
+                }]
+            }
+        });
+    </script>
+{% else %}
+    <img src="{% static 'images/heatmap_fallback.png' %}" alt="Heatmap Fallback">
+{% endif %}
+{% endblock %}

@@ -1,0 +1,113 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>{% block title %}StatPageR2{% endblock %}</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 0; padding: 0; }
+        header {
+            background: #222;
+            color: #fff;
+            padding: 10px 20px;
+        }
+        nav a {
+            color: #fff;
+            margin-right: 15px;
+            text-decoration: none;
+        }
+        nav a:hover { text-decoration: underline; }
+        .content { padding: 20px; }
+.panel-header {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 10px 15px;
+        color: #fff;
+        border-radius: 6px 6px 0 0;
+    }
+    .panel-header img.icon {
+        width: 24px;
+        height: 24px;
+    }
+
+    /* Theme colors */
+    .gdp-page .panel-header { background: #2b6cb0; }         /* Blue */
+    .billboard-page .panel-header { background: #805ad5; }   /* Purple */
+    .imports-page .panel-header { background: #dd6b20; }     /* Orange */
+    .world-gdp-page .panel-header { background: #38a169; }   /* Green */
+    .heatmap-page .panel-header { background: #e53e3e; }     /* Red */
+    .trending-page .panel-header { background: #4a5568; }    /* Dark grey */
+    
+     .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+        gap: 20px;
+        padding: 20px;
+    }
+
+    .panel {
+        border-radius: 8px;
+        overflow: hidden;
+        background: #fff;
+        box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+    }
+
+    .panel:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 6px 16px rgba(0,0,0,0.15);
+    }
+
+    .panel-header {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 10px 15px;
+        color: #fff;
+        font-weight: bold;
+    }
+
+    .panel-header img.icon {
+        width: 24px;
+        height: 24px;
+    }
+
+    .panel a {
+        display: block;
+        padding: 10px 15px;
+        text-align: right;
+        font-size: 0.9em;
+        color: #0077cc;
+        text-decoration: none;
+        border-top: 1px solid #eee;
+        transition: color 0.2s ease;
+    }
+
+    .panel a:hover {
+        color: #004a80;
+        text-decoration: underline;
+    }
+
+    
+    </style>
+</head>
+<body class="{% block body_class %}{% endblock %}">
+    <header>
+        <nav>
+            <a href="{% url 'home' %}">Home</a>
+            <a href="{% url 'gdp_panel' %}">GDP</a>
+            <a href="{% url 'billboard_panel' %}">Billboard</a>
+            <a href="{% url 'imports_panel' %}">Imports</a>
+            <a href="{% url 'world_gdp_panel' %}">World GDP Map</a>
+            <a href="{% url 'heatmap_panel' %}">Heatmap</a>
+            <a href="{% url 'trending_panel' %}">Trending</a>
+        </nav>
+    </header>
+    <div class="content">
+        {% block content %}{% endblock %}
+    </div>
+</body>
+</html>

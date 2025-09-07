@@ -1,0 +1,28 @@
+{% extends "dashboard/base.html" %}
+{% load static %}
+{% block title %}US Top Import Countries{% endblock %}
+{% block body_class %}imports-page{% endblock %}
+{% block content %}
+<div class="panel-header">
+    <img class="icon" src="{% static 'icons/ship.svg' %}" alt="Ship Icon">
+    <h3>US Top Import Countries</h3>
+</div>
+{% if imports_data %}
+    <canvas id="importsChart"></canvas>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script>
+        new Chart(document.getElementById('importsChart').getContext('2d'), {
+            type: 'pie',
+            data: {
+                labels: {{ imports_data|map(attribute='country')|list|safe }},
+                datasets: [{
+                    data: {{ imports_data|map(attribute='percentage')|list|safe }},
+                    backgroundColor: ['#ff6384','#36a2eb','#cc65fe','#ffce56','#4bc0c0']
+                }]
+            }
+        });
+    </script>
+{% else %}
+    <img src="{% static 'images/imports_fallback.png' %}" alt="Imports Fallback">
+{% endif %}
+{% endblock %}

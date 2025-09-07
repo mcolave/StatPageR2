@@ -1,0 +1,19 @@
+{% extends "dashboard/base.html" %}
+{% load static %}
+{% block title %}Billboard Hot 10{% endblock %}
+{% block body_class %}billboard-page{% endblock %}
+{% block content %}
+<div class="panel-header">
+    <img class="icon" src="{% static 'icons/music-note.svg' %}" alt="Music Icon">
+    <h3>Billboard Hot 10</h3>
+</div>
+{% if songs %}
+    <ol>
+        {% for song in songs %}
+            <li><strong>{{ song.title }}</strong> – {{ song.artist }}</li>
+        {% endfor %}
+    </ol>
+{% else %}
+    <img src="{% static 'images/billboard_fallback.png' %}" alt="Billboard Fallback">
+{% endif %}
+{% endblock %}

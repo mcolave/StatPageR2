@@ -1,0 +1,114 @@
+{% extends "dashboard/base.html" %}
+{% load static %}
+{% block title %}Dashboard{% endblock %}
+{% block body_class %}home-page{% endblock %}
+{% block content %}
+<h1>StatPageR2 Dashboard</h1>
+<div class="grid">
+
+    <!-- GDP -->
+    <div class="panel gdp-page">
+        <div class="panel-header">
+            <img class="icon" src="{% static 'icons/globe-dollar.svg' %}" alt="GDP Icon">
+            <h3>Top Countries (GDP per Capita)</h3>
+        </div>
+        {% if gdp_data %}
+            <table>
+                {% for item in gdp_data %}
+                    <tr>
+                        <td>{{ item.rank }}</td>
+                        <td>{{ item.country }}</td>
+                        <td>${{ item.value|floatformat:0 }}</td>
+                    </tr>
+                {% endfor %}
+            </table>
+        {% else %}
+            <img src="{% static 'images/gdp_fallback.png' %}" alt="GDP Fallback">
+        {% endif %}
+        <a href="{% url 'gdp_panel' %}">View full panel →</a>
+    </div>
+
+    <!-- Billboard -->
+    <div class="panel billboard-page">
+        <div class="panel-header">
+            <img class="icon" src="{% static 'icons/music-note.svg' %}" alt="Music Icon">
+            <h3>Billboard Hot 10</h3>
+        </div>
+        {% if billboard_data %}
+            <ol>
+                {% for song in billboard_data|slice:":3" %}
+                    <li><strong>{{ song.title }}</strong> – {{ song.artist }}</li>
+                {% endfor %}
+            </ol>
+        {% else %}
+            <img src="{% static 'images/billboard_fallback.png' %}" alt="Billboard Fallback">
+        {% endif %}
+        <a href="{% url 'billboard_panel' %}">View full panel →</a>
+    </div>
+
+    <!-- Imports -->
+    <div class="panel imports-page">
+        <div class="panel-header">
+            <img class="icon" src="{% static 'icons/ship.svg' %}" alt="Ship Icon">
+            <h3>US Top Import Countries</h3>
+        </div>
+        {% if imports_data %}
+            <ul>
+                {% for item in imports_data|slice:":3" %}
+                    <li>{{ item.country }} — {{ item.percentage }}%</li>
+                {% endfor %}
+            </ul>
+        {% else %}
+            <img src="{% static 'images/imports_fallback.png' %}" alt="Imports Fallback">
+        {% endif %}
+        <a href="{% url 'imports_panel' %}">View full panel →</a>
+    </div>
+
+    <!-- World GDP Map -->
+    <div class="panel world-gdp-page">
+        <div class="panel-header">
+            <img class="icon" src="{% static 'icons/globe.svg' %}" alt="Globe Icon">
+            <h3>World GDP Map</h3>
+        </div>
+        {% if world_gdp_data %}
+            <p>Interactive map available in full panel.</p>
+        {% else %}
+            <img src="{% static 'images/world_gdp_fallback.png' %}" alt="World GDP Fallback">
+        {% endif %}
+        <a href="{% url 'world_gdp_panel' %}">View full panel →</a>
+    </div>
+
+    <!-- Heatmap -->
+    <div class="panel heatmap-page">
+        <div class="panel-header">
+            <img class="icon" src="{% static 'icons/flame.svg' %}" alt="Flame Icon">
+            <h3>Heatmap</h3>
+        </div>
+        {% if heatmap_data %}
+            <p>Chart available in full panel.</p>
+        {% else %}
+            <img src="{% static 'images/heatmap_fallback.png' %}" alt="Heatmap Fallback">
+        {% endif %}
+        <a href="{% url 'heatmap_panel' %}">View full panel →</a>
+    </div>
+
+    <!-- Trending -->
+    <div class="panel trending-page">
+        <div class="panel-header">
+            <img class="icon" src="{% static 'icons/trending-up.svg' %}" alt="Trending Icon">
+            <h3>Trending Topics</h3>
+        </div>
+        {% if trending_data %}
+            <ul>
+                {% for item in trending_data|slice:":3" %}
+                    <li>{{ item.topic }} — {{ item.score }}</li>
+                {% endfor %}
+            </ul>
+        {% else %}
+            <img src="{% static 'images/trending_fallback.png' %}" alt="Trending Fallback">
+        {% endif %}
+        <a href="{% url 'trending_panel' %}">View full panel →</a>
+    </div>
+
+</div>
+{% endblock %}

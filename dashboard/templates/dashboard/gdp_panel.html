@@ -1,0 +1,24 @@
+{% extends "dashboard/base.html" %}
+{% load static %}
+{% block title %}GDP per Capita{% endblock %}
+{% block body_class %}gdp-page{% endblock %}
+{% block content %}
+<div class="panel-header">
+    <img class="icon" src="{% static 'icons/globe-dollar.svg' %}" alt="GDP Icon">
+    <h3>Top Countries (GDP per Capita)</h3>
+</div>
+{% if gdp_data %}
+    <table>
+        <tr><th>Rank</th><th>Country</th><th>GDP</th></tr>
+        {% for item in gdp_data %}
+            <tr>
+                <td>{{ item.rank }}</td>
+                <td>{{ item.country }}</td>
+                <td>${{ item.value|floatformat:0 }}</td>
+            </tr>
+        {% endfor %}
+    </table>
+{% else %}
+    <img src="{% static 'images/gdp_fallback.png' %}" alt="GDP Fallback">
+{% endif %}
+{% endblock %}

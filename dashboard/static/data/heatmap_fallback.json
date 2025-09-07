@@ -1,0 +1,7 @@
+[
+    {"region": "North America", "intensity": 75},
+    {"region": "Europe", "intensity": 60},
+    {"region": "Asia", "intensity": 90},
+    {"region": "Africa", "intensity": 40},
+    {"region": "Oceania", "intensity": 55}
+]

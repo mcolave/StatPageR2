@@ -1,0 +1,12 @@
+[
+  { "country": "Germany", "percentage": 21.6 },
+  { "country": "France", "percentage": 11.4 },
+  { "country": "Netherlands", "percentage": 9.7 },
+  { "country": "Italy", "percentage": 9.4 },
+  { "country": "Belgium", "percentage": 8.1 },
+  { "country": "Spain", "percentage": 6.9 },
+  { "country": "Poland", "percentage": 5.0 },
+  { "country": "Czech Republic", "percentage": 3.4 },
+  { "country": "Austria", "percentage": 3.3 },
+  { "country": "Sweden", "percentage": 3.0 }
+]

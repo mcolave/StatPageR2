@@ -1,0 +1,19 @@
+{% extends "dashboard/base.html" %}
+{% load static %}
+{% block title %}Trending Topics{% endblock %}
+{% block body_class %}trending-page{% endblock %}
+{% block content %}
+<div class="panel-header">
+    <img class="icon" src="{% static 'icons/trending-up.svg' %}" alt="Trending Icon">
+    <h3>Trending Topics</h3>
+</div>
+{% if trending_data %}
+    <ul>
+        {% for item in trending_data %}
+            <li>{{ item.topic }} — Score: {{ item.score }}</li>
+        {% endfor %}
+    </ul>
+{% else %}
+    <img src="{% static 'images/trending_fallback.png' %}" alt="Trending Topics Fallback">
+{% endif %}
+{% endblock %}
